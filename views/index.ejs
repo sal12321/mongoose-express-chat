@@ -28,9 +28,9 @@
             <p>Recieved By : <i> <%= chat.to%> </i> </p>
             <hr>
       
-            <p>Time : <%= chat.created_at.toString().split(" ").slice(0,4).join(" ") %> </p>
+            <p>Day : <%= chat.created_at.toString().split(" ").slice(0,4).join(" ") %> </p>
 
-            <p>  <%= chat.created_at.toString().split(" ").slice(4,5).join(" ") %> </p>
+            <p>  Time <%= chat.created_at.toString().split(" ").slice(4,5).join(" ") %> </p>
 
 
            <% if(chat.updated_at != null || chat.updated_at != undefined){ %>

@@ -39,10 +39,11 @@ main().then( (res) =>{
 app.get("/" , (req , res) =>{
     res.send("this is root directory")
 })
+
 // index route
 app.get("/chats" , async (req, res)=>{
    let chats = await chatRepo.find();
-//    console.log(chats);
+
    res.render("index.ejs" , {chats});
 })
 
@@ -59,9 +60,7 @@ app.get("/chats/:id/edit" , async (req, res) =>{
     let oldChat = await chatRepo.findById(id);
     res.render("editChat.ejs", {oldChat});
 
-    // res.send(req.params);
-    // chatRepo.findByIdAndDelete()
-
+// send the chat to editChat page and from there edit and save
 
 })
 
@@ -73,6 +72,16 @@ let newChat = new chatRepo({
     to : to ,
     message :  message,
     created_at : new Date()  })
+
+ newChat.save()
+ .then((res) =>{
+    console.log("new chat added");
+ })
+ .catch((err) =>{
+    console.log(err);
+ })
+
+ res.redirect("/chats");
 
 })
 
