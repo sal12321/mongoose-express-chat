@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Chat</title>
+</head>
+<body>
+
+
+    <p>Chat id : <%= oldChat._id%> </p>
+    <p>The chat was sent by <b> <%= oldChat.from %></b>   to <b> <%= oldChat.to%> </b> </p>
+
+
+    <form action="/chats/<%= oldChat._id%>?_method=PUT" method = "POST">
+        <h3>Message to be edited is </h3>
+        <textarea name="newMessage" id="newMessage" rows="10" cols = "50" > <%= oldChat.message%></textarea>
+<br>
+<br>
+        <button>Edit</button>
+       
+    </form>
+    
+</body>
+</html>

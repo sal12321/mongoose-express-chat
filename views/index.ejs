@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AppChat</title>
+    <link rel="stylesheet" href="/css/chatCss.css">
+</head>
+<body>
+
+    <h2>All chats</h2>
+    <div class = "chat">
+ <%   for(chat of chats) { %>
+
+    <form action="/chats/new" method="GET">
+        <button>New Chat</button>
+    </form>
+    
+            <p>From : <i> <%= chat.from%> </i> </p>
+            <div class = "message">
+            <p>Message : <%= chat.message%> </p>
+            <form action="/chats/<%= chat._id %>/edit" method = "GET">
+                <button>Edit</button>
+            </form>
+            </div>
+
+            <p>Recieved By : <i> <%= chat.to%> </i> </p>
+            <hr>
+      
+            <p>Time : <%= chat.created_at.toString().split(" ").slice(0,4).join(" ") %> </p>
+
+            <p>  <%= chat.created_at.toString().split(" ").slice(4,5).join(" ") %> </p>
+
+
+           <% if(chat.updated_at != null || chat.updated_at != undefined){ %>
+            <p> Edited_At :   <%= chat.updated_at.toString().split(" ").slice(4,5).join(" ") %> </p>
+           <% }   %>
+          
+
+
+            <form action="/delete/<%=chat._id%>?_method=DELETE" method = "POST">
+
+            <button>Delete Chat</button>
+            </form>
+
+
+            <hr />
+       
+   <% } %>
+   <hr> 
+    </div>
+    
+</body>
+</html>
